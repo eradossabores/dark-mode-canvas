@@ -8,6 +8,13 @@
       "when": 1793721540597,
       "tag": "0000_fix_recalcular_saldo_devedor",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795708529792,
+      "tag": "0001_central_ai_conversation",
+      "breakpoints": true
     }
   ]
 }

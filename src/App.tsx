@@ -29,6 +29,7 @@ const Sabores = lazy(() => import("@/pages/Sabores"));
 const Bebidas = lazy(() => import("@/pages/Bebidas"));
 const Auditoria = lazy(() => import("@/pages/Auditoria"));
 const Relatorios = lazy(() => import("@/pages/Relatorios"));
+const CentralInteligencia = lazy(() => import("@/pages/CentralInteligencia"));
 const CobrancaMassa = lazy(() => import("@/pages/CobrancaMassa"));
 const Faturamento = lazy(() => import("@/pages/Faturamento"));
 const ImportarPlanilha = lazy(() => import("@/pages/ImportarPlanilha"));
@@ -134,6 +135,7 @@ const App = () => (
               <Route path="/painel/sabores" element={<AdminRoute><Sabores /></AdminRoute>} />
               <Route path="/painel/bebidas" element={<AdminRoute><Bebidas /></AdminRoute>} />
               <Route path="/painel/relatorios" element={<AdminRoute><Relatorios /></AdminRoute>} />
+              <Route path="/painel/inteligencia" element={<AdminRoute><CentralInteligencia /></AdminRoute>} />
               <Route path="/painel/cobranca" element={<AdminRoute><CobrancaMassa /></AdminRoute>} />
               <Route path="/painel/importar-planilha" element={<AdminRoute><ImportarPlanilha /></AdminRoute>} />
               <Route path="/painel/auditoria" element={<AdminRoute><Auditoria /></AdminRoute>} />

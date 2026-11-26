@@ -95,6 +95,88 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_access_blocks: {
+        Row: {
+          created_at: string
+          deleted_at: string | null
+          factory_id: string
+          id: string
+          kind: string
+          message: string
+          status_code: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          deleted_at?: string | null
+          factory_id: string
+          id?: string
+          kind: string
+          message: string
+          status_code: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          deleted_at?: string | null
+          factory_id?: string
+          id?: string
+          kind?: string
+          message?: string
+          status_code?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_access_blocks_factory_id_fkey"
+            columns: ["factory_id"]
+            isOneToOne: false
+            referencedRelation: "factories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_conversations: {
+        Row: {
+          created_at: string
+          deleted_at: string | null
+          factory_id: string
+          id: string
+          messages: Json
+          revision: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          deleted_at?: string | null
+          factory_id: string
+          id?: string
+          messages?: Json
+          revision?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          deleted_at?: string | null
+          factory_id?: string
+          id?: string
+          messages?: Json
+          revision?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_conversations_factory_id_fkey"
+            columns: ["factory_id"]
+            isOneToOne: false
+            referencedRelation: "factories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ajuda_custo_vendedor: {
         Row: {
           created_at: string

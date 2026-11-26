@@ -45,6 +45,7 @@ const menuGroups: MenuGroup[] = [
     items: [
       { path: "/painel/operacao-externa", label: "Meu Painel", icon: LayoutDashboard },
       { path: "/painel/painel-vendas", label: "Painel de Vendas", icon: BarChart3 },
+      { path: "/painel/inteligencia", label: "Central de Inteligência", icon: Brain },
     ],
   },
   {

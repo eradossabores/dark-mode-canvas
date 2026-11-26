@@ -61,6 +61,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.6.0",
+    "eventsource-parser": "^3",
     "framer-motion": "^12.36.0",
     "html2canvas": "^1.4.1",
     "idb": "^8.0.3",

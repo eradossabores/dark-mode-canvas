@@ -10,6 +10,8 @@
 
 @layer base {
   :root {
+    --color-background: hsl(var(--background));
+    --color-muted-foreground: hsl(var(--muted-foreground));
     --background: 220 24% 78%;
     --foreground: 270 30% 15%;
 
