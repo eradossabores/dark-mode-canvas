@@ -3,7 +3,7 @@
 Requisitos: documento enviado em 26/11/2026. Preservar os módulos atuais e validar com consultas reais, sem alterar vendas de produção.
 
 - [x] Ler o documento completo e identificar os módulos e relatórios existentes.
-- [ ] Definir organização das conversas e armazenamento do histórico — aguardando as duas respostas do usuário; não criar a interface ou armazenamento antes disso.
+- [x] Definir organização das conversas e armazenamento do histórico — uma conversa única, salva na conta, acessível em outros aparelhos.
 - [ ] Mapear critérios oficiais, permissões e fontes de todos os relatórios, distinguindo faturamento, recebimentos, pedidos e saldo.
 - [ ] Implementar integração segura com IA e ferramentas de consulta controladas, sem SQL arbitrário e com isolamento por fábrica e usuário.
 - [ ] Disponibilizar faturamento, vendas, recebimentos, pedidos e comparação de períodos com cálculos verificáveis.
