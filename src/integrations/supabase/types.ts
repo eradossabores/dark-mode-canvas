@@ -143,6 +143,8 @@ export type Database = {
           factory_id: string
           id: string
           messages: Json
+          responding: boolean
+          responding_since: string | null
           revision: number
           updated_at: string
           user_id: string
@@ -153,6 +155,8 @@ export type Database = {
           factory_id: string
           id?: string
           messages?: Json
+          responding?: boolean
+          responding_since?: string | null
           revision?: number
           updated_at?: string
           user_id: string
@@ -163,6 +167,8 @@ export type Database = {
           factory_id?: string
           id?: string
           messages?: Json
+          responding?: boolean
+          responding_since?: string | null
           revision?: number
           updated_at?: string
           user_id?: string

@@ -15,6 +15,13 @@
       "when": 1795708529792,
       "tag": "0001_central_ai_conversation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795709894807,
+      "tag": "0002_central_ai_active_request",
+      "breakpoints": true
     }
   ]
 }

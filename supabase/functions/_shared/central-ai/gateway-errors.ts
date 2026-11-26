@@ -9,7 +9,7 @@ export async function gatewayFailure(response:Response,db:SupabaseClient,factory
  let body:Record<string,unknown>={};try{body=await response.clone().json();}catch{ /* non-JSON failure */ }
  const error=typeof body.error==='object'&&body.error!==null?body.error as Record<string,unknown>:{};
  const message=String(body.message??error.message??(typeof body.error==='string'?body.error:`Serviço de IA indisponível (${response.status}).`));
- if(response.status===402||response.status===403){const kind=response.status===402||['credit_limit_reached','ai_disabled','model_vendor_not_enabled','model_requires_retention_consent','provider_not_available_in_region'].includes(String(body.type??error.type))?'workspace_pause':'provider_denial';
+ if(response.status===402||response.status===403){const kind=response.status===402||['credit_limit_reached','ai_disabled'].includes(String(body.type??error.type))?'workspace_pause':'provider_denial';
  const {error:saveError}=await db.from('ai_access_blocks').upsert({factory_id:factory,kind,message,status_code:response.status,deleted_at:null,updated_at:new Date().toISOString()},{onConflict:'factory_id,kind'});if(saveError)throw new HttpError(500,'A IA foi bloqueada, mas não foi possível guardar o bloqueio com segurança.');}
  return message;
 }

@@ -6,7 +6,7 @@ import { transcribe } from '../_shared/central-ai/transcribe.ts';
 import { requestSpeech } from '../_shared/central-ai/speech-request.ts';
 import { chunkText } from '../_shared/central-ai/chunk-text.ts';
 import { getLovableAiGatewayResponseHeaders } from '../_shared/central-ai/run-id.ts';
-const Speech=z.object({factoryId:z.string().uuid(),messageId:z.string().max(200),chunk:z.number().int().nonnegative()});
+const Speech=z.object({factoryId:z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i),messageId:z.string().max(200),chunk:z.number().int().nonnegative()});
 const maxUpload=25*1024*1024;
 async function boundedBody(request:Request,max:number) {
  const declared=Number(request.headers.get('content-length'));if(declared>max)throw new HttpError(413,'O áudio é grande demais. Grave um comando mais curto.');
@@ -19,7 +19,7 @@ Deno.serve(async(request)=>{
  try{
   if(request.method!=='POST')throw new HttpError(405,'Método não permitido.');
   const multipart=request.headers.get('content-type')?.startsWith('multipart/form-data');const url=new URL(request.url);
-  const body=multipart?null:Speech.parse(await request.json());const factoryId=multipart?z.string().uuid().parse(url.searchParams.get('factoryId')):body?.factoryId;
+  const body=multipart?null:Speech.parse(await request.json());const factoryId=multipart?z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i).parse(url.searchParams.get('factoryId')):body?.factoryId;
   if(!factoryId)throw new HttpError(400,'Fábrica não informada.');const {db,user,factory}=await authenticate(request,factoryId);await checkAccessBlock(db,factory);const apiKey=Deno.env.get('LOVABLE_API_KEY');if(!apiKey)throw new HttpError(401,'A conexão de voz não foi configurada.');
   let upstream:Response;
   if(multipart){const bytes=await boundedBody(request,maxUpload);const form=await new Response(bytes,{headers:{'Content-Type':request.headers.get('content-type')??''}}).formData();const file=form.get('file');if(!(file instanceof File)||file.size<2048)throw new HttpError(400,'Áudio vazio. Grave novamente.');upstream=await transcribe({baseURL:'https://ai.gateway.lovable.dev',apiKey,model:'openai/gpt-transcribe',maxFileBytes:24*1024*1024,audioOnly:true},file,{signal:request.signal});}
