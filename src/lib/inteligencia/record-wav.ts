@@ -44,7 +44,7 @@ export async function recordWav(): Promise<{ stop: () => Promise<File> }> {
     let stopped = false;
     return {
       async stop() {
-        if (stopped) throw new Error("Recording already stopped");
+        if (stopped) throw new Error("A gravação já foi finalizada.");
         stopped = true;
         stream.getTracks().forEach((track) => track.stop());
         node.disconnect();
@@ -52,7 +52,7 @@ export async function recordWav(): Promise<{ stop: () => Promise<File> }> {
         node.onaudioprocess = null;
         const blob = encodeWav(chunks, audioContext.sampleRate);
         await audioContext.close();
-        if (blob.size < 2048) throw new Error("Recording was empty; please record again");
+        if (blob.size < 2048) throw new Error("Gravação vazia. Grave novamente.");
         return new File([blob], "recording.wav", { type: "audio/wav" });
       },
     };
