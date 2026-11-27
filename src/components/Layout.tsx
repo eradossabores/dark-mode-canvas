@@ -9,6 +9,7 @@ import {
   , UserX, Route as RouteIcon, Camera, ClipboardCheck, AlertTriangle, Award, Truck, Send, CupSoda
 } from "lucide-react";
 import PaymentBanner from "@/components/PaymentBanner";
+import { FloatingCentralButton } from "@/components/inteligencia/FloatingCentralButton";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { isRouteAllowed } from "@/components/ProtectedRoute";
@@ -579,6 +580,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {children}
         </div>
       </main>
+      {isRouteAllowed("/painel/inteligencia", roles.length > 0 ? roles : role) && (
+        <FloatingCentralButton pageLabel={breadcrumb?.label ?? "Painel"} />
+      )}
     </div>
   );
 }
