@@ -45,14 +45,14 @@ export function FloatingCentralButton({ pageLabel }: FloatingCentralButtonProps)
 
     <AnimatePresence>{!open && <motion.div
       initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-[60] flex flex-col items-center gap-2 md:bottom-6 md:right-6">
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-[60] flex flex-row-reverse items-center gap-2 sm:flex-col sm:gap-2 md:bottom-6 md:right-6">
       <Button size="icon" variant="secondary" aria-label="Perguntar por voz à Central" title="Perguntar por voz"
-        className="h-10 w-10 rounded-full border border-border shadow-lg" onClick={() => openPanel(true)}><Mic /></Button>
+        className="h-9 w-9 rounded-full border border-border shadow-lg sm:h-10 sm:w-10" onClick={() => openPanel(true)}><Mic /></Button>
       <button type="button" aria-label={state === 'minimized' ? 'Reabrir Central de Inteligência' : 'Abrir Central de Inteligência'} title="Central de Inteligência"
         onClick={() => openPanel(false)}
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+        className="group relative flex h-12 w-12 items-center sm:h-14 sm:w-14 justify-center rounded-full bg-primary text-primary-foreground shadow-xl transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
         <span aria-hidden className="absolute inset-0 rounded-full bg-primary opacity-40 motion-safe:animate-[ping_3s_ease-out_infinite]" />
-        <Sparkles className="relative h-6 w-6 transition-transform group-hover:rotate-12" />
+        <Sparkles className="relative h-5 w-5 sm:h-6 sm:w-6 transition-transform group-hover:rotate-12" />
         {state === 'minimized' && <span aria-hidden className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-background bg-accent" />}
       </button>
     </motion.div>}</AnimatePresence>
