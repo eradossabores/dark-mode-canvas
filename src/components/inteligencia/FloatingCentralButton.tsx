@@ -30,7 +30,7 @@ export function FloatingCentralButton({ pageLabel }: FloatingCentralButtonProps)
     {/* Panel stays mounted while minimized so the current conversation, input and audio are preserved. */}
     {state !== 'closed' && <div
       role="dialog" aria-modal="false" aria-label="Central de Inteligência" aria-hidden={!open}
-      className={cn('fixed z-[60] flex flex-col bg-background shadow-2xl transition-all duration-200',
+      className={cn('fixed z-[110] flex flex-col bg-background shadow-2xl transition-all duration-200',
         'inset-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]',
         'sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(720px,calc(100dvh-8rem))] sm:w-[440px] sm:rounded-2xl sm:border sm:border-border sm:pt-0 sm:pb-0',
         open ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none invisible translate-y-4 opacity-0')}>

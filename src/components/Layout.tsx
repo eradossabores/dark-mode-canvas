@@ -545,7 +545,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* ─── MAIN CONTENT ─── */}
-      <main className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col min-w-0 w-full relative">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col min-w-0 w-full relative pb-24 md:pb-28">
         <PaymentBanner />
         {impersonatingFactory && (
           <div className="bg-primary text-primary-foreground px-4 py-2 flex items-center justify-between text-sm font-medium">
