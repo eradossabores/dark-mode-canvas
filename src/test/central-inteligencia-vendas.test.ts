@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lancarVenda, pagamentoPendente, prepararVenda } from '../../supabase/functions/_shared/central-ai/vendas';
+import { ignorarEstoqueSolicitado, lancarVenda, pagamentoPendente, prepararVenda } from '../../supabase/functions/_shared/central-ai/vendas';
 
 type Row = Record<string, unknown>;
 
@@ -48,6 +48,14 @@ const input = {
 };
 
 describe('Comanda digitada na Central', () => {
+  it('não herda exceção de estoque de outra conversa', () => {
+    expect(ignorarEstoqueSolicitado('Lança 200 Maçã Verde e 200 Maracujá pro Porão, Pix, pendente.')).toBe(false);
+    expect(ignorarEstoqueSolicitado('Lança a venda e ignore o estoque.')).toBe(true);
+    expect(ignorarEstoqueSolicitado('Não ignore o estoque nesta venda.')).toBe(false);
+    expect(ignorarEstoqueSolicitado('Lança sem baixa de estoque.')).toBe(true);
+    expect(ignorarEstoqueSolicitado('Confirma')).toBe(false);
+  });
+
   it('reconhece cliente e sabores sem depender de acentos e mostra a prévia de R$ 780', async () => {
     const db = mockDb();
     const result = await prepararVenda(db as never, 'f1', input);

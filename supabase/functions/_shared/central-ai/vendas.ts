@@ -4,6 +4,13 @@
 type Db = { from: (t: string) => any; rpc: (fn: string, args: Record<string, unknown>) => any };
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+/** A exceção de estoque vale apenas para a comanda digitada agora, nunca para o histórico. */
+export function ignorarEstoqueSolicitado(texto: string): boolean {
+  const t = norm(texto);
+  if (/\b(nao|nunca)\b[^.!?]{0,30}\b(ignore|ignorar|ignora|desconsidere|desconsiderar)\b/.test(t)) return false;
+  return /\bestoque\b/.test(t) && /\b(ignore|ignorar|ignora|sem baixa|sem baixar|sem descontar|nao baixe|nao baixar|nao desconte|nao descontar|desconsidere|desconsiderar)\b/.test(t);
+}
 export type ItemIn = { sabor: string; quantidade: number };
 export type FormaPagamentoCentral = 'pix' | 'dinheiro' | 'fiado' | 'boleto' | 'cartao_debito' | 'cartao_credito';
 type VendaInput = { cliente: string; itens: ItemIn[]; forma_pagamento: FormaPagamentoCentral; ignorar_estoque: boolean };

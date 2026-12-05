@@ -29,14 +29,16 @@ Requisitos: documento enviado em 26/11/2026. Preservar os módulos atuais e vali
 - A central é administrativa, seguindo o acesso atual aos relatórios. A conta do solicitante usada na verificação não tem papel vinculado; seu acesso depende de atribuição por um administrador autorizado, sem concessão automática nesta tarefa.
 - Nem toda análise avançada dos relatórios originais tem paridade completa: previsão de inadimplência, margem por produto, sazonalidade avançada, desempenho individual por vendedor e associação entre produtos não foram reproduzidos integralmente. A central deve explicar limites e indicar os relatórios originais, não inventar previsões.
 - Recebimentos sem data comprovada não são atribuídos a um período. Metas inexistentes não são tratadas como atingidas. DRE sem custos lançados não comprova lucro real.
-- Navegação prepara links; os filtros dependem do suporte de cada módulo. A central não altera cadastros, vendas, estoque ou pagamentos.
+- Navegação prepara links; os filtros dependem do suporte de cada módulo. Fora o lançamento confirmado de vendas, a Central não altera cadastros ou finanças.
 - Áudio é carregado por trechos e reproduzido em sequência; não é conversa de voz em tempo real. O microfone exige permissão do navegador.
 - A Central só lança vendas de gelos saborizados após prévia e confirmação explícita; as demais ações continuam sendo somente consultas e navegação.
 
 ## Venda real pela Central — 05/12/2026
 
 - [x] Confirmar a forma e a situação do pagamento: Pix, pendente.
-- [ ] Garantir que o comando digitado extraia cliente, sabores, quantidades e forma de pagamento, com prévia e confirmação.
-- [ ] Publicar o app após as verificações de segurança e compilação.
-- [ ] Preparar a venda real de 200 Maçã Verde e 200 Maracujá para o Porão e obter confirmação da prévia.
-- [ ] Lançar pela Central e conferir comanda, pagamento, itens, total e baixa exata no estoque.
+- [x] Garantir que o comando digitado extraia cliente, sabores, quantidades e forma de pagamento, com prévia e confirmação; 34 testes e verificação de tipos passaram.
+- [x] Impedir que uma nova comanda herde "ignorar estoque" de mensagens anteriores.
+- [ ] Publicar o app — a solicitação de publicação foi recusada.
+- [x] Preparar os dados oficiais da venda: Porão, 200 Maçã Verde, 200 Maracujá, R$ 1,95/un, total R$ 780,00, Pix pendente.
+- [ ] Obter autorização para lançar sem baixa: o estoque real dos dois sabores está zerado.
+- [ ] Lançar pela Central e conferir comanda, pagamento, itens, total e estoque — bloqueado pela autorização de estoque e pela indisponibilidade de créditos de IA; nenhuma venda foi criada.
