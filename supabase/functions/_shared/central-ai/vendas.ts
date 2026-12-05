@@ -5,8 +5,23 @@ type Db = { from: (t: string) => any; rpc: (fn: string, args: Record<string, unk
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export type ItemIn = { sabor: string; quantidade: number };
+export type FormaPagamentoCentral = 'pix' | 'dinheiro' | 'fiado' | 'boleto' | 'cartao_debito' | 'cartao_credito';
+type VendaInput = { cliente: string; itens: ItemIn[]; forma_pagamento: FormaPagamentoCentral; ignorar_estoque: boolean };
 
-function pick<T extends { nome: string }>(rows: T[], wanted: string): T[] {
+/** Mantém o mesmo detalhamento de pagamento pendente usado pela comanda manual. */
+export function pagamentoPendente(forma: FormaPagamentoCentral, total: number) {
+  return {
+    forma_pagamento: forma,
+    forma_pagamento_tipo: forma === 'fiado' ? 'aprazo' : 'avista',
+    status: 'pendente',
+    valor_pago: 0,
+    valor_pix: forma === 'pix' ? total : 0,
+    valor_especie: forma === 'dinheiro' ? total : 0,
+    valor_original: total,
+  };
+}
+
+function pick<T extends { id: string; nome: string }>(rows: T[], wanted: string): T[] {
   const w = norm(wanted);
   const exact = rows.filter(r => norm(r.nome) === w);
   if (exact.length) return exact;
@@ -32,7 +47,7 @@ async function resolve(db: Db, factory: string, cliente: string, itens: ItemIn[]
   return { cliente: c[0] as { id: string; nome: string }, itens: resolved };
 }
 
-export async function prepararVenda(db: Db, factory: string, input: { cliente: string; itens: ItemIn[]; forma_pagamento: string | null; ignorar_estoque: boolean }) {
+export async function prepararVenda(db: Db, factory: string, input: VendaInput) {
   const r = await resolve(db, factory, input.cliente, input.itens);
   if ('erro' in r) return r;
   const total = r.itens.reduce((a, i) => a + i.quantidade, 0);
@@ -48,16 +63,19 @@ export async function prepararVenda(db: Db, factory: string, input: { cliente: s
     }
     linhas.push({ Sabor: i.nome, Quantidade: i.quantidade, 'Preço un.': brl(p), Subtotal: brl(p * i.quantidade) });
   }
-  return { previa: true, cliente: r.cliente.nome, itens: linhas, total: brl(soma), forma_pagamento: input.forma_pagamento ?? 'não informada', status: 'Pendente', ignorar_estoque: input.ignorar_estoque, avisos,
-    instrucao: 'Mostre esta prévia e pergunte se pode lançar. Só chame lancar_venda depois que o usuário confirmar explicitamente.' };
+  return { previa: true, cliente: r.cliente.nome, itens: linhas, total: brl(soma), forma_pagamento: input.forma_pagamento, status: 'Pendente', ignorar_estoque: input.ignorar_estoque, avisos,
+    instrucao: 'Mostre esta prévia e pergunte se pode lançar. Só chame lancar_venda depois que o usuário confirmar explicitamente esta prévia.' };
 }
 
-export async function lancarVenda(db: Db, factory: string, operador: string, input: { cliente: string; itens: ItemIn[]; forma_pagamento: string | null; ignorar_estoque: boolean; observacoes: string | null }) {
+export async function lancarVenda(db: Db, factory: string, operador: string, input: VendaInput & { observacoes: string | null }) {
   const r = await resolve(db, factory, input.cliente, input.itens);
   if ('erro' in r) return r;
   const { data: vendaId, error } = await db.rpc('realizar_venda', { p_cliente_id: r.cliente.id, p_operador: operador, p_observacoes: (input.observacoes ?? 'Lançada pela Central de Inteligência').slice(0, 500), p_itens: r.itens.map(i => ({ sabor_id: i.sabor_id, quantidade: i.quantidade })), p_parcelas: null, p_ignorar_estoque: input.ignorar_estoque });
   if (error) return { erro: `A venda não foi lançada: ${error.message}` };
-  if (input.forma_pagamento) await db.from('vendas').update({ forma_pagamento: input.forma_pagamento }).eq('id', vendaId).eq('factory_id', factory);
-  const { data: v } = await db.from('vendas').select('numero_pedido,total,status').eq('id', vendaId).maybeSingle();
-  return { lancada: true, comanda: v?.numero_pedido ? `#${v.numero_pedido}` : null, cliente: r.cliente.nome, total: brl(Number(v?.total ?? 0)), status: v?.status ?? 'pendente', links: [{ label: 'Abrir vendas', path: '/painel/vendas' }] };
+  const { data: v, error: loadError } = await db.from('vendas').select('numero_pedido,total,status').eq('id', vendaId).maybeSingle();
+  if (loadError || !v) return { lancada: true, aviso: 'A venda foi criada, mas não foi possível conferir a comanda. Não lance novamente; verifique em Vendas.', links: [{ label: 'Abrir vendas', path: '/painel/vendas' }] };
+  const comanda = v.numero_pedido ? `#${v.numero_pedido}` : null;
+  const { error: paymentError } = await db.from('vendas').update(pagamentoPendente(input.forma_pagamento, Number(v.total))).eq('id', vendaId).eq('factory_id', factory);
+  if (paymentError) return { lancada: true, comanda, cliente: r.cliente.nome, total: brl(Number(v.total)), status: v.status, aviso: 'A comanda foi criada e o estoque foi baixado, mas o detalhe do pagamento não foi salvo. Não lance outra venda; ajuste esta comanda em Vendas.', links: [{ label: 'Abrir vendas', path: '/painel/vendas' }] };
+  return { lancada: true, comanda, cliente: r.cliente.nome, total: brl(Number(v.total)), forma_pagamento: input.forma_pagamento, status: 'pendente', links: [{ label: 'Abrir vendas', path: '/painel/vendas' }] };
 }

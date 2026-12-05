@@ -31,4 +31,12 @@ Requisitos: documento enviado em 26/11/2026. Preservar os módulos atuais e vali
 - Recebimentos sem data comprovada não são atribuídos a um período. Metas inexistentes não são tratadas como atingidas. DRE sem custos lançados não comprova lucro real.
 - Navegação prepara links; os filtros dependem do suporte de cada módulo. A central não altera cadastros, vendas, estoque ou pagamentos.
 - Áudio é carregado por trechos e reproduzido em sequência; não é conversa de voz em tempo real. O microfone exige permissão do navegador.
-- Publicação não solicitada nem realizada.
+- A Central só lança vendas de gelos saborizados após prévia e confirmação explícita; as demais ações continuam sendo somente consultas e navegação.
+
+## Venda real pela Central — 05/12/2026
+
+- [x] Confirmar a forma e a situação do pagamento: Pix, pendente.
+- [ ] Garantir que o comando digitado extraia cliente, sabores, quantidades e forma de pagamento, com prévia e confirmação.
+- [ ] Publicar o app após as verificações de segurança e compilação.
+- [ ] Preparar a venda real de 200 Maçã Verde e 200 Maracujá para o Porão e obter confirmação da prévia.
+- [ ] Lançar pela Central e conferir comanda, pagamento, itens, total e baixa exata no estoque.
